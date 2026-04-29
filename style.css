@@ -1,0 +1,197 @@
+/* 전역 설정 */
+:root {
+    --bg-color: #0f172a; /* 어두운 남색 배경 */
+    --panel-bg: #1e293b;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --accent: #3b82f6;
+    --accent-hover: #2563eb;
+    --border-color: #334155;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* 메인 앱 컨테이너 */
+.app-container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    max-width: 1920px;
+}
+
+/* 뷰어 영역 (캔버스가 화면의 중심) */
+.viewer-section {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #000;
+    position: relative;
+    overflow: hidden;
+    /* 체커보드 패턴을 줘서 투명 영역이 있는지 시각적으로 확인 가능하도록 설정 */
+    background-image: 
+      linear-gradient(45deg, #111 25%, transparent 25%, transparent 75%, #111 75%, #111), 
+      linear-gradient(45deg, #111 25%, transparent 25%, transparent 75%, #111 75%, #111);
+    background-size: 20px 20px;
+    background-position: 0 0, 10px 10px;
+}
+
+/* 캔버스는 부모 영역에 꽉 차게 하되 원본 비율을 유지하도록 설정 (Object-fit 효과) */
+canvas {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    /* 캔버스 자체의 배경을 투명하게 두어 체커보드가 보이게 함 */
+    background-color: transparent;
+}
+
+/* 하단 컨트롤 패널 */
+.control-panel {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 20px 32px;
+    background-color: var(--panel-bg);
+    border-top: 1px solid var(--border-color);
+    box-shadow: 0 -4px 6px -1px rgba(0, 0, 0, 0.1);
+    z-index: 10;
+}
+
+.panel-title {
+    font-size: 1.25rem;
+    font-weight: 800;
+    margin-right: 16px;
+    background: linear-gradient(90deg, #60a5fa, #a78bfa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.control-group label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.input-wrapper {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+/* 버튼 스타일링 */
+.btn {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    outline: none;
+}
+
+.primary-btn {
+    background-color: var(--accent);
+    color: white;
+}
+
+.primary-btn:hover {
+    background-color: var(--accent-hover);
+}
+
+.secondary-btn {
+    background-color: transparent;
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+}
+
+.secondary-btn:hover {
+    background-color: var(--border-color);
+}
+
+/* 입력 폼 요소 스타일링 */
+select {
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: 0.875rem;
+    outline: none;
+}
+
+input[type="range"] {
+    width: 150px;
+    accent-color: var(--accent);
+    cursor: pointer;
+}
+
+/* 컬러 피커 커스텀 */
+.color-input {
+    background-color: var(--bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 4px 12px 4px 4px;
+}
+
+input[type="color"] {
+    -webkit-appearance: none;
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 4px;
+    cursor: pointer;
+    background: none;
+}
+
+input[type="color"]::-webkit-color-swatch-wrapper {
+    padding: 0;
+}
+
+input[type="color"]::-webkit-color-swatch {
+    border: none;
+    border-radius: 4px;
+}
+
+.color-text {
+    font-family: monospace;
+    font-size: 0.875rem;
+    color: var(--text-main);
+}
+
+.action-group {
+    margin-left: auto; /* 전체화면 버튼을 가장 우측으로 밀기 */
+}
+
+/* 반응형 디자인 (화면이 좁을 때 패널 래핑) */
+@media (max-width: 1200px) {
+    .control-panel {
+        flex-wrap: wrap;
+    }
+    .action-group {
+        margin-left: 0;
+    }
+}

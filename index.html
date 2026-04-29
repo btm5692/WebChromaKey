@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>예배 송출 크로마키 시스템</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts 적용 (최신 폰트) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 메인 뷰어 영역 (웹글 합성 결과가 렌더링될 캔버스) -->
+        <!-- 배경을 체커보드 패턴 등으로 두면 투명도 확인에 좋지만, 송출용이므로 검은색 유지 -->
+        <div class="viewer-section" id="viewerSection">
+            <canvas id="glCanvas" width="1920" height="1080"></canvas>
+            
+            <!-- 원본 소스 확인을 위한 숨겨진 비디오 태그 -->
+            <!-- 브라우저 정책상 재생을 위해 autoplay, playsinline 지정 -->
+            <video id="cameraVideo" autoplay playsinline muted style="display: none;"></video>
+            <video id="screenVideo" autoplay playsinline muted style="display: none;"></video>
+        </div>
+
+        <!-- 하단 컨트롤 패널 -->
+        <div class="control-panel">
+            <h1 class="panel-title">Worship Chroma Key</h1>
+            
+            <div class="control-group">
+                <label for="cameraSelect">카메라 선택</label>
+                <div class="input-wrapper">
+                    <select id="cameraSelect">
+                        <option value="">카메라를 찾는 중...</option>
+                    </select>
+                    <button id="startCameraBtn" class="btn primary-btn">카메라 켜기</button>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <label>PPT(화면) 소스</label>
+                <button id="startScreenBtn" class="btn primary-btn">PPT 화면 공유</button>
+            </div>
+
+            <div class="control-group">
+                <label for="colorPicker">크로마키 색상</label>
+                <div class="input-wrapper color-input">
+                    <input type="color" id="colorPicker" value="#00ff00">
+                    <span id="colorValue" class="color-text">#00ff00</span>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <label for="toleranceSlider">크로마키 감도 (<span id="toleranceValue">0.4</span>)</label>
+                <input type="range" id="toleranceSlider" min="0" max="1" step="0.01" value="0.4">
+            </div>
+
+            <div class="control-group action-group">
+                <button id="fullscreenBtn" class="btn secondary-btn">전체화면 송출</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 로직 스크립트 로드 -->
+    <script src="app.js"></script>
+</body>
+</html>
